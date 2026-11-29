@@ -3,7 +3,7 @@
 #include <string.h>
 #include <errno.h>
 #include <limits.h>
-#include "queue.h"
+#include "stack.h"
 #define N 2         
 #define MAX_LEN 2048 
 
@@ -51,8 +51,7 @@ int file_appending(char *filename, int *array_str,int size,char *message) {
 
 }
 
-
-int parse_line(char *line, Queue *q) {
+int parse_line(char *line, Stack *s) {
     int count = 0;
     char *word = strtok(line, " \t\n");          /* первое слово */
 
@@ -68,7 +67,7 @@ int parse_line(char *line, Queue *q) {
             return -1;
         }
 
-        enqueue(q, (int)value);
+        push(s, (int)value);
         count++;
         word = strtok(NULL, " \t\n");            /* следующее слово */
     }

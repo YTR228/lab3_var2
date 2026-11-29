@@ -1,45 +1,56 @@
-void selection_sort(int *array, int len){
-    for (int i =0; i  <= len-2; i++){
-        int min_index = i;
-        for (int j = i+1; j <= len-1; j++){
-            if (array[j] < array[min_index]){
-                min_index = j;
-            }
+#include <stdio.h>
+#include <stdlib.h>
+#include "sorts.h"
+
+void insertion_sort(int *array, int len){
+    for (int i = 1; i < len; i++){
+        int j = i - 1;
+        while(j >= 0 && array[j] > array[j + 1]){
+            int temp = array[j];
+            array[j] = array[j + 1];
+            array[j + 1] = temp;
+            j--;
         }
-        int temp = array[i];
-        array[i] = array[min_index];
-        array[min_index] = temp; 
     }
+
 }
 
-int partition(int *array, int left, int right){
-    int pivot = array[(left +right)/2];
-    int i = left;
-    int j = right;
-    while (i<= j){
-        while (array[i] < pivot){i++;}
-        while (array[j] > pivot){j--;}
-        if (i >=j){break;}
-        //swap(a[i++], a[j--])
-        int tmp = array[i];
-        array[i] = array[j];
-        array[j] = tmp;
-        i++;
-        j--;
-        
+void merge(int *array, int left, int mid, int right) {
+    int it1 = 0;
+    int it2 =0;
+    int *result = malloc((right - left) * sizeof(int));
+    if (result == NULL) {
+        printf("Не хватило памяти.\n");
+        return;
     }
-    return j;
+
+    while (left + it1 < mid && mid + it2 < right) {
+        if (array[left + it1] < array[mid + it2]) {
+            result[it1 + it2] = array[left + it1];
+            it1++;
+        } else {
+            result[it1 + it2] = array[mid + it2];
+            it2++;
+        }
+    }
+    while (left + it1 < mid) {
+        result[it1 + it2] = array[left + it1];
+        it1++;
+    }
+    while (mid + it2 < right) {
+        result[it1 + it2] = array[mid + it2];
+        it2++;
+    }
+    for (int i = 0; i < it1 + it2; i++) {
+        array[left + i] = result[i];
+    }
+    free(result);
 }
 
-/* void quicksort(a: T[n], int l, int r)
-     if l < r
-        int q = partition(a, l, r)
-        quicksort(a, l, q)
-        quicksort(a, q + 1, r)*/
-void quick_sort(int *array, int left, int right){
-    if (left<right){
-        int q = partition(array, left, right);
-        quick_sort(array, left, q);
-        quick_sort(array, q+1, right);
+void merge_sort(int *array, int len) {
+    for (int i = 1; i < len; i *= 2) {
+        for (int j = 0; j < len - i; j += 2 * i) {
+            merge(array, j, j + i, (j + 2 * i < len) ? j + 2 * i : len);
+        }
     }
 }

@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include "stack.h"
 #include "sorts.h"
-#include "queue.h"
 #include "fileio.h"
 #include "timer.h"
 #include "benchmark.h"
@@ -36,8 +36,8 @@ int main(int argc, char *argv[]) {
             break;
         }
 
-        Queue q;
-        init_Queue(&q, 1);
+        Stack q;
+        init_Stack(&q, 1);
         int n = parse_line(input, &q);
 
         if (n == -1) {
@@ -45,16 +45,22 @@ int main(int argc, char *argv[]) {
         } else if (n == 0) {
             printf("Ошибка: вы ничего не ввели.\n");
         } else {
-            /* Перекладываем очередь в массив по порядку */
+            /* Перекладываем стек в массив по порядку */
             int *array = malloc(n * sizeof(int));
             if (array == NULL) {
                 printf("Не хватило памяти.\n");
-                free_Queue(&q);
+                free_Stack(&q);
                 return 1;
             }
             for (int i = 0; i < n; i++) {
-                array[i] = dequeue(&q);
+                array[i] = pop(&q);
             }
+            for (int i = 0; i < n / 2; i++) {
+                int temp = array[i];
+                array[i] = array[n - 1 - i];
+                array[n - 1 - i] = temp;
+            }
+
 
             printf("Исходный ряд: ");
             for (int i = 0; i < n; i++) {
@@ -63,42 +69,42 @@ int main(int argc, char *argv[]) {
             printf("\n");
 
             file_appending("output.txt", array, n, "Исходный ряд:");
-            int *selection_array = malloc(n * sizeof(int));
-            if (selection_array == NULL) {
+            int *insertion_array = malloc(n * sizeof(int));
+            if (insertion_array == NULL) {
                 printf("Не хватило памяти.\n");
                 free(array);
-                free_Queue(&q);
+                free_Stack(&q);
                 return 1;
             }
-            memcpy(selection_array, array, n * sizeof(int));
+            memcpy(insertion_array, array, n * sizeof(int));
 
-            int *quick_array = malloc(n * sizeof(int));
-            if (quick_array == NULL) {
+            int *merge_array = malloc(n * sizeof(int));
+            if (merge_array == NULL) {
                 printf("Не хватило памяти.\n");
                 free(array);
-                free(selection_array);
-                free_Queue(&q);
+                free(insertion_array);
+                free_Stack(&q);
                 return 1;
             }
-            memcpy(quick_array, array, n * sizeof(int));
+            memcpy(merge_array, array, n * sizeof(int));
 
-            double selection_time = time_spent(selection_sort, selection_array, n); 
-            printf("Время сортировки выбором: %f секунд\n", selection_time);
-            double quick_time = quick_time_spent(quick_sort, quick_array, 0, n - 1);
-            printf("Время быстрой сортировки: %f секунд\n", quick_time);
+            double selection_time = time_spent(insertion_sort, insertion_array, n); 
+            printf("Время сортировки вставками: %f секунд\n", selection_time);
+            double quick_time = time_spent(merge_sort, merge_array, n);
+            printf("Время сортировки слиянием: %f секунд\n", quick_time);
             printf("\n");
             printf("Отсортированный ряд: ");
             for (int i = 0; i < n; i++) {
-                printf("%d ", quick_array[i]);
+                printf("%d ", merge_array[i]);
             }
-            file_appending("output.txt", selection_array, n, "Отсортированный ряд:");
+            file_appending("output.txt", insertion_array, n, "Отсортированный ряд:");
             
             
             free(array);
-            free(selection_array);
-            free(quick_array);
+            free(insertion_array);
+            free(merge_array);
         }
-        free_Queue(&q);
+        free_Stack(&q);
         printf("\n");
         printf("Повторить? (y/n): ");
         if (fgets(input, sizeof(input), stdin) == NULL || input[0] != 'y') {

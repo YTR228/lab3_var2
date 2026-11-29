@@ -1,0 +1,14 @@
+#ifndef STACK_H
+#define STACK_H
+typedef struct {
+    int *data;
+    int top;
+    int capacity;
+} Stack;
+
+void init_Stack(Stack *s, int capacity);
+void push(Stack *s, int num);
+int pop(Stack *s);
+void free_Stack(Stack *s);
+int stack_size(Stack *s);
+#endif
