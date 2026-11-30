@@ -53,3 +53,15 @@ void free_Stack(Stack *s){
 int stack_size(Stack *s){
     return s->top + 1;
 }
+
+int print_stack(Stack *s){
+    if (s == NULL){
+        printf('Стек не инициализирован\n');
+        return -1;
+    }
+    for (int i = s->top; i >= 0; i--) {
+        printf("%d ", s->data[i]);
+    }
+    printf("\n");
+    return 0;
+}

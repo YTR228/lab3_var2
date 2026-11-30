@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "stack.h"
 #include "sorts.h"
-
+/*сортировка вставками для массива*/
 void insertion_sort(int *array, int len){
     for (int i = 1; i < len; i++){
         int j = i - 1;
@@ -46,11 +47,78 @@ void merge(int *array, int left, int mid, int right) {
     }
     free(result);
 }
-
+/*мердж сорт для массива*/
 void merge_sort(int *array, int len) {
     for (int i = 1; i < len; i *= 2) {
         for (int j = 0; j < len - i; j += 2 * i) {
             merge(array, j, j + i, (j + 2 * i < len) ? j + 2 * i : len);
         }
     }
+}
+
+
+
+void stack_insertion_sort(Stack *stack) {
+    Stack temp;
+    initStack(&temp);
+    while (!isEmpty(stack)) {
+        int value = pop(stack);
+        while (!isEmpty(&temp) && top(&temp) > value) {
+            push(stack, pop(&temp));
+        }
+        push(&temp, value);
+    }
+    while (!isEmpty(&temp)) {
+        push(stack, pop(&temp));
+    }
+    free_stack(&temp);
+}
+
+
+
+
+void stack_merge_sort(Stack *stack) {
+    if (isEmpty(stack) || stack_size(stack) == 1) {
+        return;
+    }
+
+    Stack left, right, merged;
+    initStack(&left);
+    initStack(&right);
+    initStack(&merged);
+
+    int turn = 0;
+    while (!isEmpty(stack)) {
+        if (turn % 2 == 0) {
+            push(&left, pop(stack));
+        } else {
+            push(&right, pop(stack));
+        }
+        turn++;
+    }
+
+    stack_merge_sort(&left);
+    stack_merge_sort(&right);
+
+    while (!isEmpty(&left) && !isEmpty(&right)) {
+        if (top(&left) < top(&right)) {
+            push(&merged, pop(&left));
+        } else {
+            push(&merged, pop(&right));
+        }
+    }
+    while (!isEmpty(&left)) {
+        push(&merged, pop(&left));
+    }
+    while (!isEmpty(&right)) {
+        push(&merged, pop(&right));
+    }
+
+    while (!isEmpty(&merged)) {
+        push(stack, pop(&merged));
+    }
+
+    free_stack(&left);
+    free_stack(&right);
+    free_stack(&merged);
 }

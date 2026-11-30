@@ -36,7 +36,7 @@ int file_reading(char *filename) {
 int file_appending(char *filename, int *array_str,int size,char *message) {
     FILE *file = fopen(filename, "a");
     if (file == NULL) {
-        perror("Ошибка открытия файла");
+        printf("Ошибка открытия файла");
         return 1;
     }
     fprintf(file, "%s ", message);
