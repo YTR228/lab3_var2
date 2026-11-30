@@ -60,7 +60,7 @@ void merge_sort(int *array, int len) {
 
 void stack_insertion_sort(Stack *stack) {
     Stack temp;
-    initStack(&temp);
+    init_Stack(&temp,1);
     while (!isEmpty(stack)) {
         int value = pop(stack);
         while (!isEmpty(&temp) && top(&temp) > value) {
@@ -83,9 +83,9 @@ void stack_merge_sort(Stack *stack) {
     }
 
     Stack left, right, merged;
-    initStack(&left);
-    initStack(&right);
-    initStack(&merged);
+    init_Stack(&left,1);
+    init_Stack(&right,1);
+    init_Stack(&merged,1);
 
     int turn = 0;
     while (!isEmpty(stack)) {

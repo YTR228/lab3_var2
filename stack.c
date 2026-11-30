@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "stack.h"
-
+/*инитим стэк*/
 void init_Stack(Stack *s, int capacity){
     if (capacity <= 0) {
         printf("Вместимость не может быть меньше или равна 0\n");
@@ -15,7 +15,7 @@ void init_Stack(Stack *s, int capacity){
     }    
     s->top = -1;
 }
-
+/*добавляется в конец*/
 void push(Stack *s, int num){
     if (s->top + 1 == s->capacity){
         int *new_data = malloc(s->capacity *2 * sizeof(int));
@@ -33,7 +33,7 @@ void push(Stack *s, int num){
     s->top += 1;
     s->data[s->top] = num;
 }
-
+/*последний зашел первый вышел*/
 int pop(Stack *s){
     if (s->top == -1){
         printf("Стек пуст\n");
@@ -50,8 +50,19 @@ void free_Stack(Stack *s){
     s->capacity = 0;
     s->top = -1;
 }
+
 int stack_size(Stack *s){
     return s->top + 1;
+}
+/*возращает перевернутый стэк не меняя оригинальный*/
+Stack reverse_stack(Stack *s){
+    Stack temp;
+    int size = stack_size(s);
+    init_Stack(&temp,size);
+    for (int i = 0; i < size; i++){
+        push(&temp, pop(s));
+    }
+    return temp;
 }
 
 int print_stack(Stack *s){
@@ -59,8 +70,9 @@ int print_stack(Stack *s){
         printf('Стек не инициализирован\n');
         return -1;
     }
-    for (int i = s->top; i >= 0; i--) {
-        printf("%d ", s->data[i]);
+    int size = stack_size(s);
+    for (int i = 0; i < size; i++) {
+        printf("%d ", pop(s));
     }
     printf("\n");
     return 0;

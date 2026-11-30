@@ -33,18 +33,20 @@ int file_reading(char *filename) {
     return 0;
 
 }
-int file_appending(char *filename, int *array_str,int size,char *message) {
+int file_appending(char *filename,Stack *stack,char *message) {
+    int size = stack_size(stack);
     FILE *file = fopen(filename, "a");
     if (file == NULL) {
         printf("Ошибка открытия файла");
         return 1;
     }
     fprintf(file, "%s ", message);
-    for (int i = 0; i < size; i++) {
-        fprintf(file, "%d ", array_str[i]);
+    Stack temp = reverse_stack(stack);
+    for (int i = 0; i <size; i++) {
+        fprintf(file, "%d ", pop(&temp));
     }
     fprintf(file, "\n");
-
+    free_Stack(&temp);
     fclose(file);
     return 0;
 

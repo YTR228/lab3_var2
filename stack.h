@@ -11,4 +11,6 @@ void push(Stack *s, int num);
 int pop(Stack *s);
 void free_Stack(Stack *s);
 int stack_size(Stack *s);
+Stack reverse_stack(Stack *s);
+int print_stack(Stack *s);
 #endif

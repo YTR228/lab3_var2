@@ -8,14 +8,13 @@
 #include "benchmark.h"
 
 
-
-
-
 int main(int argc, char *argv[]) {
     /* Режим файла: ./lab3 --file имя */
-    if (argc == 3 && strcmp(argv[1], "--file") == 0) {
-        file_reading(argv[2]);
-        return 0;
+    for (int i = 1; i < argc - 1; i++) {
+        if (strcmp(argv[i], "--file") == 0) {
+            file_reading(argv[i + 1]);
+            return 0;
+        }
     }
     if (argc == 3 && strcmp(argv[1], "--benchmark") == 0) {
         return run_benchmark(argv[2]);
@@ -45,28 +44,10 @@ int main(int argc, char *argv[]) {
         } else if (n == 0) {
             printf("Ошибка: вы ничего не ввели.\n");
         } else {
-            /* Перекладываем стек в массив по порядку */
-            int *array = malloc(n * sizeof(int));
-            if (array == NULL) {
-                printf("Не хватило памяти.\n");
-                free_Stack(&q);
-                return 1;
-            }
-            for (int i = 0; i < n; i++) {
-                array[i] = pop(&q);
-            }
-            for (int i = 0; i < n / 2; i++) {
-                int temp = array[i];
-                array[i] = array[n - 1 - i];
-                array[n - 1 - i] = temp;
-            }
-
+            
 
             printf("Исходный ряд: ");
-            for (int i = 0; i < n; i++) {
-                printf("%d ", array[i]);
-            }
-            printf("\n");
+            print_stack(&q);
 
             file_appending("output.txt", array, n, "Исходный ряд:");
             int *insertion_array = malloc(n * sizeof(int));
