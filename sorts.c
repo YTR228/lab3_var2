@@ -59,11 +59,15 @@ void merge_sort(int *array, int len) {
 
 
 void stack_insertion_sort(Stack *stack) {
+    if (stack == NULL || isEmpty(stack)) {
+        return;
+    }
     Stack temp;
-    init_Stack(&temp,1);
+    init_Stack(&temp, stack->capacity > 0 ? stack->capacity : 1);
+
     while (!isEmpty(stack)) {
         int value = pop(stack);
-        while (!isEmpty(&temp) && top(&temp) > value) {
+        while (!isEmpty(&temp) && temp.data[temp.top] > value) {
             push(stack, pop(&temp));
         }
         push(&temp, value);
@@ -71,7 +75,7 @@ void stack_insertion_sort(Stack *stack) {
     while (!isEmpty(&temp)) {
         push(stack, pop(&temp));
     }
-    free_stack(&temp);
+    free_Stack(&temp);
 }
 
 
@@ -118,7 +122,7 @@ void stack_merge_sort(Stack *stack) {
         push(stack, pop(&merged));
     }
 
-    free_stack(&left);
-    free_stack(&right);
-    free_stack(&merged);
+    free_Stack(&left);
+    free_Stack(&right);
+    free_Stack(&merged);
 }

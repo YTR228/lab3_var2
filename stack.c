@@ -65,15 +65,26 @@ Stack reverse_stack(Stack *s){
     return temp;
 }
 
-int print_stack(Stack *s){
-    if (s == NULL){
-        printf('Стек не инициализирован\n');
+int print_stack(Stack *s) {
+    if (s == NULL || s->data == NULL) {
+        printf("Стек не инициализирован\n");
         return -1;
     }
-    int size = stack_size(s);
-    for (int i = 0; i < size; i++) {
-        printf("%d ", pop(s));
+    for (int i = 0; i <= s->top; i++) {
+        printf("%d ", s->data[i]);
     }
     printf("\n");
     return 0;
+}
+
+
+int isEmpty(const Stack *s) {
+    return s == NULL || s->top == -1;
+}
+int top(Stack *s){
+    if (s->top == -1){
+        printf("Стек пуст\n");
+        exit(1);
+    }
+    return s->data[s->top];
 }

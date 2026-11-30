@@ -6,7 +6,7 @@
 
 
 int file_reading(char *filename);
-int file_appending(char *filename, int *array_str,int size,char *message);
+int file_appending(char *filename, Stack *stack,char *message);
 int parse_line(char *line, Stack *s);
 char *read_line(FILE *f);
 

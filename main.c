@@ -35,9 +35,9 @@ int main(int argc, char *argv[]) {
             break;
         }
 
-        Stack q;
-        init_Stack(&q, 1);
-        int n = parse_line(input, &q);
+        Stack stack;
+        init_Stack(&stack, 1);
+        int n = parse_line(input, &stack);
 
         if (n == -1) {
             printf("Ошибка: вводите только целые числа.\n");
@@ -47,45 +47,28 @@ int main(int argc, char *argv[]) {
             
 
             printf("Исходный ряд: ");
-            print_stack(&q);
+            print_stack(&stack);
 
-            file_appending("output.txt", array, n, "Исходный ряд:");
-            int *insertion_array = malloc(n * sizeof(int));
-            if (insertion_array == NULL) {
-                printf("Не хватило памяти.\n");
-                free(array);
-                free_Stack(&q);
-                return 1;
-            }
-            memcpy(insertion_array, array, n * sizeof(int));
-
-            int *merge_array = malloc(n * sizeof(int));
-            if (merge_array == NULL) {
-                printf("Не хватило памяти.\n");
-                free(array);
-                free(insertion_array);
-                free_Stack(&q);
-                return 1;
-            }
-            memcpy(merge_array, array, n * sizeof(int));
-
-            double selection_time = time_spent(insertion_sort, insertion_array, n); 
-            printf("Время сортировки вставками: %f секунд\n", selection_time);
-            double quick_time = time_spent(merge_sort, merge_array, n);
-            printf("Время сортировки слиянием: %f секунд\n", quick_time);
+            file_appending("output.txt", &stack, "Исходный ряд:");
+            Stack insertion_stack = stack;
+            Stack merge_stack = stack;
+            stack_insertion_sort(&insertion_stack);
+            stack_merge_sort(&merge_stack);
+            double insertion_time = time_spent(stack_insertion_sort, &insertion_stack); 
+            printf("Время сортировки вставками: %f секунд\n", insertion_time);
+            double merge_time = time_spent(stack_merge_sort, &merge_stack); 
+            printf("Время сортировки слиянием: %f секунд\n", merge_time);
             printf("\n");
             printf("Отсортированный ряд: ");
-            for (int i = 0; i < n; i++) {
-                printf("%d ", merge_array[i]);
-            }
-            file_appending("output.txt", insertion_array, n, "Отсортированный ряд:");
+            print_stack(&insertion_stack);
+            file_appending("output.txt", &insertion_stack, "Отсортированный ряд:");
             
             
-            free(array);
-            free(insertion_array);
-            free(merge_array);
+            
+            free_Stack(&insertion_stack);
+            free_Stack(&merge_stack);
         }
-        free_Stack(&q);
+        free_Stack(&stack);
         printf("\n");
         printf("Повторить? (y/n): ");
         if (fgets(input, sizeof(input), stdin) == NULL || input[0] != 'y') {
