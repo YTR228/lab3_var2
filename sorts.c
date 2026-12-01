@@ -63,11 +63,11 @@ void stack_insertion_sort(Stack *stack) {
         return;
     }
     Stack temp;
-    init_Stack(&temp, stack->capacity > 0 ? stack->capacity : 1);
+    init_Stack(&temp, 1);
 
     while (!isEmpty(stack)) {
         int value = pop(stack);
-        while (!isEmpty(&temp) && temp.data[temp.top] > value) {
+        while (!isEmpty(&temp) && top(&temp) > value) {
             push(stack, pop(&temp));
         }
         push(&temp, value);

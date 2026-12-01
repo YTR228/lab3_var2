@@ -15,4 +15,5 @@ Stack reverse_stack(Stack *s);
 int print_stack(Stack *s);
 int isEmpty(const Stack *s);
 int top(Stack *s);
+int copy_stack(Stack *original, Stack *copy);
 #endif

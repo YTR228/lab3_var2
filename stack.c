@@ -70,10 +70,20 @@ int print_stack(Stack *s) {
         printf("Стек не инициализирован\n");
         return -1;
     }
-    for (int i = 0; i <= s->top; i++) {
-        printf("%d ", s->data[i]);
+    Stack temp;
+    int size = stack_size(s);
+    init_Stack(&temp, size >0 ? size : 1);
+
+    for (int i =0; i < size; i++){
+        int value = pop(s);
+        printf("%d ", value);
+        push(&temp, value);
+    }
+    for (int i = 0; i <size; i++){
+        push(s, pop(&temp));
     }
     printf("\n");
+    free_Stack(&temp);
     return 0;
 }
 
@@ -87,4 +97,22 @@ int top(Stack *s){
         exit(1);
     }
     return s->data[s->top];
+}
+
+/*копируем стек 1 в стек 2 без изменения первого*/
+int copy_stack(Stack *original, Stack *copy){
+    Stack temp;
+    int a = 0;
+    int size = stack_size(original);
+    init_Stack(&temp, size);
+    for (int i = 0; i < size; i++){
+        push(&temp, pop(original));
+    }
+    for (int i = 0; i<size; i++){
+        a = pop(&temp);
+        push(copy, a);
+        push(original, a);
+    }
+    free_Stack(&temp);
+    return 0;
 }

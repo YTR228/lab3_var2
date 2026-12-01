@@ -37,11 +37,8 @@ int run_benchmark(const char *in_name) {
     init_Stack(&s1, n);
     init_Stack(&s2, n);
 
-    for (int i = 0; i <= q.top; i++) {
-        push(&s1, q.data[i]);
-        push(&s2, q.data[i]);
-    }
-
+    copy_stack(&q, &s1);
+    copy_stack(&q, &s2);
     /* Замеряем время работы сортировок на стеках */
     double ts = time_spent(stack_insertion_sort, &s1);
     double tq = time_spent(stack_merge_sort, &s2);

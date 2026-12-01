@@ -33,27 +33,43 @@ int file_reading(char *filename) {
     return 0;
 
 }
-int file_appending(char *filename, Stack *stack, char *message) {
-    if (filename == NULL || stack == NULL) {
+int file_appending(char *filename, Stack *stack, char *message){
+    if (filename == NULL || stack == NULL || stack->data == NULL){
         return 1;
     }
-
     FILE *file = fopen(filename, "a");
-    if (file == NULL) {
-        perror("Ошибка открытия файла");
+    if (file == NULL){
+        printf("Ошибка открытия файла");
         return 1;
     }
+    int result = 0;
 
-    if (message != NULL) {
-        fprintf(file, "%s ", message);
+    if (message != NULL && fprintf(file, "%s", message)<0){
+        result = 1;
     }
-    for (int i = 0; i <= stack->top; i++) {
-        fprintf(file, "%d ", stack->data[i]);
-    }
+    Stack temp;
+    int size = stack_size(stack);
+    init_Stack(&temp, size > 0 ? size : 1);
 
-    fprintf(file, "\n");
-    fclose(file);
-    return 0;
+    for (int i = 0; i <size; i++){
+        int value = pop(stack);
+
+        if(fprintf(file, "%d ", value)<0){
+            result = 1;
+        }
+        push(&temp, value);
+    }
+    for (int i = 0; i <size; i++){
+        push(stack, pop(&temp));
+    }
+    if (fprintf(file, "\n") < 0){
+        result = 1;
+    }
+    free_Stack(&temp);
+    if (fclose(file) !=0){
+        result = 1;
+    }
+    return result;
 }
 
 int parse_line(char *line, Stack *s) {

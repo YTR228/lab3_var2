@@ -50,10 +50,12 @@ int main(int argc, char *argv[]) {
             print_stack(&stack);
 
             file_appending("output.txt", &stack, "Исходный ряд:");
-            Stack insertion_stack = stack;
-            Stack merge_stack = stack;
-            stack_insertion_sort(&insertion_stack);
-            stack_merge_sort(&merge_stack);
+            Stack insertion_stack;
+            Stack merge_stack;
+            init_Stack(&insertion_stack,1);
+            init_Stack(&merge_stack,1);
+            copy_stack(&stack, &insertion_stack);
+            copy_stack(&stack, &merge_stack);
             double insertion_time = time_spent(stack_insertion_sort, &insertion_stack); 
             printf("Время сортировки вставками: %f секунд\n", insertion_time);
             double merge_time = time_spent(stack_merge_sort, &merge_stack); 
