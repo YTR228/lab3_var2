@@ -54,11 +54,11 @@ void free_Stack(Stack *s){
 int stack_size(Stack *s){
     return s->top + 1;
 }
-/*возращает перевернутый стэк не меняя оригинальный*/
+/*возращает перевернутый стэк*/
 Stack reverse_stack(Stack *s){
     Stack temp;
     int size = stack_size(s);
-    init_Stack(&temp,size);
+    init_Stack(&temp,size > 0 ? size : 1);
     for (int i = 0; i < size; i++){
         push(&temp, pop(s));
     }
@@ -104,7 +104,7 @@ int copy_stack(Stack *original, Stack *copy){
     Stack temp;
     int a = 0;
     int size = stack_size(original);
-    init_Stack(&temp, size);
+    init_Stack(&temp, size>0 ? size : 1);
     for (int i = 0; i < size; i++){
         push(&temp, pop(original));
     }
