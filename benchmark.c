@@ -14,8 +14,13 @@ int run_benchmark(const char *in_name) {
         return 1;
     }
 
-    char *line = read_line(in);   /* читаем одну строку любой длины */
-    fclose(in);
+    char *line = read_line(in);
+
+    if (fclose(in) != 0) {
+        printf("Ошибка закрытия файла");
+        free(line);
+        return 1;
+    }
     if (line == NULL) {
         printf("Файл пустой.\n");
         return 1;

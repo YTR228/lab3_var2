@@ -29,10 +29,13 @@ int file_reading(char *filename) {
         printf("%s", lines[(start + i) % N]);
     }
 
-    fclose(file);
+    if (fclose(file) != 0) {
+        printf("Ошибка закрытия файла");
+        return 1;
+    }
     return 0;
-
 }
+
 int file_appending(char *filename, Stack *stack, char *message){
     if (filename == NULL || stack == NULL || message == NULL){
         return 1;
@@ -67,6 +70,7 @@ int file_appending(char *filename, Stack *stack, char *message){
     }
     free_Stack(&temp);
     if (fclose(file) !=0){
+        printf("Ошибка закрытия файла");
         result = 1;
     }
     return result;

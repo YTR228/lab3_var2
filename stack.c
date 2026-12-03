@@ -99,7 +99,7 @@ int top(Stack *s){
     return s->data[s->top];
 }
 
-/*копируем стек 1 в стек 2 без изменения первого*/
+/*копируем стек 1 в стек 2(стек 2 должен быть инициализирован!!!) без изменения первого*/
 int copy_stack(Stack *original, Stack *copy){
     Stack temp;
     int a = 0;
