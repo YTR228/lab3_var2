@@ -34,7 +34,7 @@ int file_reading(char *filename) {
 
 }
 int file_appending(char *filename, Stack *stack, char *message){
-    if (filename == NULL || stack == NULL || stack->data == NULL){
+    if (filename == NULL || stack == NULL || message == NULL){
         return 1;
     }
     FILE *file = fopen(filename, "a");
