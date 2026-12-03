@@ -12,8 +12,7 @@ int main(int argc, char *argv[]) {
     /* Режим файла: ./lab3 --file имя */
     for (int i = 1; i < argc - 1; i++) {
         if (strcmp(argv[i], "--file") == 0) {
-            file_reading(argv[i + 1]);
-            return 0;
+            return file_reading(argv[i + 1]);
         }
     }
     if (argc == 3 && strcmp(argv[1], "--benchmark") == 0) {
@@ -49,7 +48,7 @@ int main(int argc, char *argv[]) {
             printf("Исходный ряд: ");
             print_stack(&stack);
 
-            file_appending("output.txt", &stack, "Исходный ряд:");
+            file_appending("output.txt", &stack, "Исходный ряд: ");
             Stack insertion_stack;
             Stack merge_stack;
             init_Stack(&insertion_stack,1);
@@ -63,7 +62,7 @@ int main(int argc, char *argv[]) {
             printf("\n");
             printf("Отсортированный ряд: ");
             print_stack(&insertion_stack);
-            file_appending("output.txt", &insertion_stack, "Отсортированный ряд:");
+            file_appending("output.txt", &insertion_stack, "Отсортированный ряд: ");
             
             
             
