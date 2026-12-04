@@ -7,4 +7,4 @@ double time_spent(void (*func)(Stack *), Stack *stack) {
     func(stack);
     clock_t end = clock();
     return (double)(end - start) / CLOCKS_PER_SEC;
-}
+}  

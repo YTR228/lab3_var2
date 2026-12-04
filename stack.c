@@ -1,118 +1,100 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "stack.h"
-/*инитим стэк*/
-void init_Stack(Stack *s, int capacity){
-    if (capacity <= 0) {
-        printf("Вместимость не может быть меньше или равна 0\n");
-        exit(1);
+
+
+
+ListItem* init_item(ListItem* next, int data){
+    ListItem* item = (ListItem* )malloc(sizeof(ListItem));
+    if (item == NULL){
+        printf("Ошибка выделения памяти \n");
+        return NULL;
     }
-    s->capacity = capacity;
-    s->data = malloc(capacity * sizeof(int));
-    if (s->data == NULL){
-        printf("Ошибка выделения памяти\n");
-        exit(1);
-    }    
-    s->top = -1;
+    item->next = next;
+    item->data  = data;
+    return item;
 }
-/*добавляется в конец*/
-void push(Stack *s, int num){
-    if (s->top + 1 == s->capacity){
-        int *new_data = malloc(s->capacity *2 * sizeof(int));
-        if (new_data == NULL){
-            printf("Ошибка выделения памяти\n");
-            exit(1);
-        }
-        for (int i = 0; i <= s->top; i++){
-            new_data[i] = s->data[i];
-        }
-        free(s->data);
-        s->data = new_data;
-        s->capacity *=2;
-    }
-    s->top += 1;
-    s->data[s->top] = num;
+/*инициалиазция стека*/
+void init_stack(ListItem **item){
+    *item = NULL;
 }
-/*последний зашел первый вышел*/
-int pop(Stack *s){
-    if (s->top == -1){
-        printf("Стек пуст\n");
-        exit(1);
+/*проверка пустоты*/
+int isEmpty(ListItem *item){
+    return item ==NULL;
+}
+/*добавление в конец*/
+void push(ListItem **item, int num){
+    ListItem* new_item = init_item(*item, num);
+
+    if (new_item != NULL){
+        *item = new_item;
     }
-    int value = s->data[s->top];
-    s->top -= 1;
-    return value;
+}
+/*вытаскиваем последний элемент*/
+int pop(ListItem **item) {
+    if (isEmpty(*item)) {
+        printf("Ошибка: попытка извлечь элемент из пустого стека\n");
+        return -1;
+    }
+    
+    ListItem* temp = *item; 
+    int data = temp->data;        
+    *item = temp->next;     
+    
+    free(temp);                   
+    return data;
+}
+/*освобождаем стек вытаскивая все элементы*/
+void free_stack(ListItem **item){
+    while((isEmpty(*item) !=0)){
+        pop(item);
+    }
 }
 
-void free_Stack(Stack *s){
-    free(s->data);
-    s->data = NULL;
-    s->capacity = 0;
-    s->top = -1;
-}
-
-int stack_size(Stack *s){
-    return s->top + 1;
-}
-/*возращает перевернутый стэк*/
-Stack reverse_stack(Stack *s){
-    Stack temp;
-    int size = stack_size(s);
-    init_Stack(&temp,size > 0 ? size : 1);
-    for (int i = 0; i < size; i++){
-        push(&temp, pop(s));
-    }
-    return temp;
-}
-
-int print_stack(Stack *s) {
-    if (s == NULL || s->data == NULL) {
+/*вывод стека*/
+int print_stack(ListItem **item){
+    if (item == NULL) {
         printf("Стек не инициализирован\n");
         return -1;
     }
-    Stack temp;
-    int size = stack_size(s);
-    init_Stack(&temp, size >0 ? size : 1);
+    ListItem *temp;
+    init_stack(&temp);
 
-    for (int i =0; i < size; i++){
-        int value = pop(s);
+    while (isEmpty(*item) != 0) {
+        int value = pop(item);
         printf("%d ", value);
         push(&temp, value);
     }
-    for (int i = 0; i <size; i++){
-        push(s, pop(&temp));
-    }
     printf("\n");
-    free_Stack(&temp);
+
+    while (isEmpty(&temp) != 0) {
+        push(item, pop(&temp));
+    }
+
+    free_stack(&temp);
     return 0;
 }
 
+/*копируюм стек в непустой стек*/
+int copy_stack(ListItem **original, ListItem **copy) {
+    if (original == NULL || copy == NULL) {
+        return -1;
+    }
 
-int isEmpty(const Stack *s) {
-    return s == NULL || s->top == -1;
-}
-int top(Stack *s){
-    if (s->top == -1){
-        printf("Стек пуст\n");
-        exit(1);
-    }
-    return s->data[s->top];
-}
+    ListItem *temp;
+    init_stack(&temp);
 
-/*копируем стек 1 в стек 2(стек 2 должен быть инициализирован!!!) без изменения первого*/
-int copy_stack(Stack *original, Stack *copy){
-    Stack temp;
-    int a = 0;
-    int size = stack_size(original);
-    init_Stack(&temp, size>0 ? size : 1);
-    for (int i = 0; i < size; i++){
-        push(&temp, pop(original));
+    while (isEmpty(*original) == 0) {
+        int value = pop(original);
+        push(&temp, value);
     }
-    for (int i = 0; i<size; i++){
-        a = pop(&temp);
-        push(copy, a);
-        push(original, a);
+
+    while (isEmpty(temp) == 0) {
+        int value = pop(&temp);
+        push(copy, value);
+        push(original, value);
     }
-    free_Stack(&temp);
+
+    free_stack(&temp);
     return 0;
 }
