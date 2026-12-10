@@ -15,86 +15,101 @@ ListItem* init_item(ListItem* next, int data){
     return item;
 }
 /*инициалиазция стека*/
-void init_stack(ListItem **item){
-    *item = NULL;
+void init_stack(Stack *item){
+    item->top = NULL;
 }
 /*проверка пустоты*/
-int isEmpty(ListItem *item){
-    return item ==NULL;
+int isEmpty(Stack *item){
+    return item->top ==NULL;
 }
 /*добавление в конец*/
-void push(ListItem **item, int num){
-    ListItem* new_item = init_item(*item, num);
+void push(Stack *item, int num){
+    ListItem* new_item = init_item(item->top, num);
 
     if (new_item != NULL){
-        *item = new_item;
+        item->top = new_item;
     }
 }
 /*вытаскиваем последний элемент*/
-int pop(ListItem **item) {
-    if (isEmpty(*item)) {
+int pop(Stack *item) {
+    if (isEmpty(item)) {
         printf("Ошибка: попытка извлечь элемент из пустого стека\n");
         return -1;
     }
     
-    ListItem* temp = *item; 
+    ListItem* temp = item->top; 
     int data = temp->data;        
-    *item = temp->next;     
+    item->top = temp->next;     
     
     free(temp);                   
     return data;
 }
+/*возвращаем последний элемент без удаления*/
+int top(Stack *item) {
+    if (isEmpty(item)) {
+        printf("Ошибка: попытка получить элемент из пустого стека\n");
+        return -1;
+    }
+    return item->top->data;
+}
+/*возвращаем размер стека*/
+int stack_size(Stack *item) {
+    if (item == NULL) {
+        printf("Стек не инициализирован\n");
+        return -1;
+    }
+
+    int size = 0;
+    ListItem* current = item->top;
+    while (current != NULL) {
+        size++;
+        current = current->next;
+    }
+    return size;
+}
 /*освобождаем стек вытаскивая все элементы*/
-void free_stack(ListItem **item){
-    while((isEmpty(*item) !=0)){
+void free_stack(Stack *item){
+    while(!isEmpty(item)){
         pop(item);
     }
 }
 
 /*вывод стека*/
-int print_stack(ListItem **item){
+
+int print_stack(Stack *item) {
     if (item == NULL) {
         printf("Стек не инициализирован\n");
         return -1;
     }
-    ListItem *temp;
-    init_stack(&temp);
 
-    while (isEmpty(*item) != 0) {
-        int value = pop(item);
-        printf("%d ", value);
-        push(&temp, value);
+    ListItem* current = item->top;
+    while (current != NULL) {
+        printf("%d ", current->data);
+        current = current->next;
     }
     printf("\n");
-
-    while (isEmpty(&temp) != 0) {
-        push(item, pop(&temp));
-    }
-
-    free_stack(&temp);
     return 0;
 }
 
 /*копируюм стек в непустой стек*/
-int copy_stack(ListItem **original, ListItem **copy) {
-    if (original == NULL || copy == NULL) {
+int copy_stack(Stack *source, Stack *destination) {
+    if (source == NULL || destination == NULL) {
+        printf("Ошибка: один из стеков не инициализирован\n");
         return -1;
     }
 
-    ListItem *temp;
-    init_stack(&temp);
+    ListItem* current = source->top;
+    Stack temp_stack;
+    init_stack(&temp_stack);
 
-    while (isEmpty(*original) == 0) {
-        int value = pop(original);
-        push(&temp, value);
+    while (current != NULL) {
+        push(&temp_stack, current->data);
+        current = current->next;
     }
 
-    while (isEmpty(temp) == 0) {
-        int value = pop(&temp);
-        push(copy, value);
-        push(original, value);
+    while (!isEmpty(&temp_stack)) {
+        push(destination, pop(&temp_stack));
     }
 
-    free_stack(&temp);
     return 0;
 }

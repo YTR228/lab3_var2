@@ -8,7 +8,7 @@ void stack_insertion_sort(Stack *stack) {
         return;
     }
     Stack temp;
-    init_Stack(&temp, 1);
+    init_stack(&temp);
 
     while (!isEmpty(stack)) {
         int value = pop(stack);
@@ -20,7 +20,7 @@ void stack_insertion_sort(Stack *stack) {
     while (!isEmpty(&temp)) {
         push(stack, pop(&temp));
     }
-    free_Stack(&temp);
+    free_stack(&temp);
 }
 
 
@@ -32,9 +32,9 @@ void stack_merge_sort(Stack *stack) {
     }
 
     Stack left, right, merged;
-    init_Stack(&left,1);
-    init_Stack(&right,1);
-    init_Stack(&merged,1);
+    init_stack(&left);
+    init_stack(&right);
+    init_stack(&merged);
 
     int turn = 0;
     while (!isEmpty(stack)) {
@@ -67,7 +67,7 @@ void stack_merge_sort(Stack *stack) {
         push(stack, pop(&merged));
     }
 
-    free_Stack(&left);
-    free_Stack(&right);
-    free_Stack(&merged);
+    free_stack(&left);
+    free_stack(&right);
+    free_stack(&merged);
 }

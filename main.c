@@ -35,7 +35,7 @@ int main(int argc, char *argv[]) {
         }
 
         Stack stack;
-        init_Stack(&stack, 1);
+        init_stack(&stack);
         int n = parse_line(input, &stack);
 
         if (n == -1) {
@@ -51,8 +51,8 @@ int main(int argc, char *argv[]) {
             file_appending("output.txt", &stack, "Исходный ряд: ");
             Stack insertion_stack;
             Stack merge_stack;
-            init_Stack(&insertion_stack,1);
-            init_Stack(&merge_stack,1);
+            init_stack(&insertion_stack);
+            init_stack(&merge_stack);
             copy_stack(&stack, &insertion_stack);
             copy_stack(&stack, &merge_stack);
             double insertion_time = time_spent(stack_insertion_sort, &insertion_stack); 
@@ -66,10 +66,10 @@ int main(int argc, char *argv[]) {
             
             
             
-            free_Stack(&insertion_stack);
-            free_Stack(&merge_stack);
+            free_stack(&insertion_stack);
+            free_stack(&merge_stack);
         }
-        free_Stack(&stack);
+        free_stack(&stack);
         printf("\n");
         printf("Повторить? (y/n): ");
         if (fgets(input, sizeof(input), stdin) == NULL || input[0] != 'y') {

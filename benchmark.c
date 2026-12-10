@@ -27,20 +27,20 @@ int run_benchmark(const char *in_name) {
     }
 
     Stack q;
-    init_Stack(&q, 1);
+    init_stack(&q);
     int n = parse_line(line, &q);
     free(line);
 
     if (n <= 0) {
         printf("Ошибка: не удалось прочитать числа из файла.\n");
-        free_Stack(&q);
+        free_stack(&q);
         return 1;
     }
 
     /* Создаем две копии стека для честного сравнения сортировок */
     Stack s1, s2;
-    init_Stack(&s1, n);
-    init_Stack(&s2, n);
+    init_stack(&s1);
+    init_stack(&s2);
 
     copy_stack(&q, &s1);
     copy_stack(&q, &s2);
@@ -52,8 +52,8 @@ int run_benchmark(const char *in_name) {
     printf("Сортировка вставками: %f секунд\n", ts);
     printf("Сортировка слиянием: %f секунд\n", tq);
 
-    free_Stack(&s1);
-    free_Stack(&s2);
-    free_Stack(&q);
+    free_stack(&s1);
+    free_stack(&s2);
+    free_stack(&q);
     return 0;
 }

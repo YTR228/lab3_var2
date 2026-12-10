@@ -52,7 +52,7 @@ int file_appending(char *filename, Stack *stack, char *message){
     }
     Stack temp;
     int size = stack_size(stack);
-    init_Stack(&temp, size > 0 ? size : 1);
+    init_stack(&temp);
 
     for (int i = 0; i <size; i++){
         int value = pop(stack);
@@ -68,7 +68,7 @@ int file_appending(char *filename, Stack *stack, char *message){
     if (fprintf(file, "\n") < 0){
         result = 1;
     }
-    free_Stack(&temp);
+    free_stack(&temp);
     if (fclose(file) !=0){
         printf("Ошибка закрытия файла");
         result = 1;
