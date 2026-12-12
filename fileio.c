@@ -77,25 +77,33 @@ int file_appending(char *filename, Stack *stack, char *message){
 }
 
 int parse_line(char *line, Stack *s) {
+    Stack temp;
+    init_stack(&temp);
+
     int count = 0;
-    char *word = strtok(line, " \t\n");          /* первое слово */
+    char *word = strtok(line, " \t\r\n");
 
     while (word != NULL) {
         char *end;
         errno = 0;
-        long value = strtol(word, &end, 10);     /* слово -> число */
+        long value = strtol(word, &end, 10);
 
-        if (*end != '\0') {                      /* после числа мусор: "abc", "12abc", "-" */
+        if (*end != '\0' || errno == ERANGE ||
+            value < INT_MIN || value > INT_MAX) {
+            free_stack(&temp);
             return -1;
         }
-        if (errno == ERANGE || value < INT_MIN || value > INT_MAX) {  /*проверка диапазона */
-            return -1;
-        }
 
-        push(s, (int)value);
+        push(&temp, (int)value);
         count++;
-        word = strtok(NULL, " \t\n");            /* следующее слово */
+        word = strtok(NULL, " \t\r\n");
     }
+
+    while (!isEmpty(&temp)) {
+        push(s, pop(&temp));
+    }
+
+    free_stack(&temp);
     return count;
 }
 

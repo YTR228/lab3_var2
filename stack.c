@@ -78,16 +78,27 @@ void free_stack(Stack *item){
 
 int print_stack(Stack *item) {
     if (item == NULL) {
-        printf("Стек не инициализирован\n");
         return -1;
     }
 
-    ListItem* current = item->top;
-    while (current != NULL) {
-        printf("%d ", current->data);
-        current = current->next;
+    Stack temp;
+    init_stack(&temp);
+
+    while (!isEmpty(item)) {
+        int value = pop(item);
+
+        printf("%d ", value);
+
+        push(&temp, value);
     }
+
+    while (!isEmpty(&temp)) {
+        push(item, pop(&temp));
+    }
+
     printf("\n");
+
+    free_stack(&temp);
     return 0;
 }
 
