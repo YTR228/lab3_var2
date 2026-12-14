@@ -1,7 +1,6 @@
 #ifndef STACK_H
 #define STACK_H
-#include <stdio.h>
-#include <stdlib.h>
+
 
 
 typedef struct ListItem {
@@ -12,6 +11,7 @@ typedef struct ListItem {
 typedef struct Stack {
     ListItem* top;  
 } Stack;
+
 ListItem* init_item(ListItem* next, int data);
 int top(Stack *item);
 int stack_size(Stack *item);
@@ -22,5 +22,6 @@ int pop(Stack *item);
 void free_stack(Stack *item);
 int print_stack(Stack *item);
 int copy_stack(Stack *original, Stack *copy);
+
 #endif
 

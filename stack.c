@@ -14,14 +14,23 @@ ListItem* init_item(ListItem* next, int data){
     item->data  = data;
     return item;
 }
+
+
+
 /*инициалиазция стека*/
 void init_stack(Stack *item){
     item->top = NULL;
 }
+
+
+
 /*проверка пустоты*/
 int isEmpty(Stack *item){
     return item->top ==NULL;
 }
+
+
+
 /*добавление в конец*/
 void push(Stack *item, int num){
     ListItem* new_item = init_item(item->top, num);
@@ -44,6 +53,9 @@ int pop(Stack *item) {
     free(temp);                   
     return data;
 }
+
+
+
 /*возвращаем последний элемент без удаления*/
 int top(Stack *item) {
     if (isEmpty(item)) {
@@ -52,6 +64,9 @@ int top(Stack *item) {
     }
     return item->top->data;
 }
+
+
+
 /*возвращаем размер стека*/
 int stack_size(Stack *item) {
     if (item == NULL) {
@@ -67,6 +82,9 @@ int stack_size(Stack *item) {
     }
     return size;
 }
+
+
+
 /*освобождаем стек вытаскивая все элементы*/
 void free_stack(Stack *item){
     while(!isEmpty(item)){
@@ -75,7 +93,6 @@ void free_stack(Stack *item){
 }
 
 /*вывод стека*/
-
 int print_stack(Stack *item) {
     if (item == NULL) {
         return -1;
@@ -102,6 +119,8 @@ int print_stack(Stack *item) {
     return 0;
 }
 
+
+
 /*копируюм стек в непустой стек*/
 int copy_stack(Stack *source, Stack *destination) {
     if (source == NULL || destination == NULL) {
@@ -124,3 +143,61 @@ int copy_stack(Stack *source, Stack *destination) {
 
     return 0;
 }
+
+
+
+/*возвращаем элемент по номеру*/
+int get_stack_item_by_index(Stack *s, int index) {
+    Stack tmp;
+    init_stack(&tmp);
+    int size = stack_size(s);
+    int result = -1;
+
+    if (index < 0 || index >= size)
+        return -1;
+
+    for (int i = 0; i < size; i++) {
+        push(&tmp, pop(s));
+    }
+
+    for (int i = 0; i < size; i++) {
+        int num = pop(&tmp);
+
+        if (i == index) {
+            result = num;
+        }
+
+        push(s, num);
+    }
+    free_stack(&tmp);
+
+    return result;
+}
+
+int del_stack_item_by_index(Stack *s, int index) {
+    Stack tmp;
+    int size = stack_size(s);
+    int result = -1;
+    init_stack(&tmp);
+
+    if (index < 0 || index >= size)
+        return -1;
+
+    for (int i = 0; i < size; i++) {
+        push(&tmp, pop(s));
+    }
+
+    for (int i = 0; i < size; i++) {
+        int num = pop(&tmp);
+
+        if (i == index) {
+            result = num;
+        } else {
+            push(s, num);
+        }
+    }
+    free_stack(&tmp);
+
+    return result;
+}
+

@@ -37,14 +37,14 @@ int run_benchmark(const char *in_name) {
         return 1;
     }
 
-    /* Создаем две копии стека для честного сравнения сортировок */
+    /* создаем две копии стека для честного сравнения сортировок */
     Stack s1, s2;
     init_stack(&s1);
     init_stack(&s2);
 
     copy_stack(&q, &s1);
     copy_stack(&q, &s2);
-    /* Замеряем время работы сортировок на стеках */
+    /* замеряем время работы сортировок на стеках */
     double ts = time_spent(stack_insertion_sort, &s1);
     double tq = time_spent(stack_merge_sort, &s2);
 
