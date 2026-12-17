@@ -7,7 +7,7 @@
 #include "timer.h"
 #include "benchmark.h"
 
-int run_benchmark(const char *in_name) {
+int run_benchmark(char *in_name) {
     FILE *in = fopen(in_name, "r");
     if (in == NULL) {
         printf("Ошибка открытия файла\n");
@@ -26,8 +26,8 @@ int run_benchmark(const char *in_name) {
         return 1;
     }
 
-    Stack q;
-    init_stack(&q);
+    Stack q = {NULL};
+  
     int n = parse_line(line, &q);
     free(line);
 
@@ -38,9 +38,7 @@ int run_benchmark(const char *in_name) {
     }
 
     /* создаем две копии стека для честного сравнения сортировок */
-    Stack s1, s2;
-    init_stack(&s1);
-    init_stack(&s2);
+    Stack s1 = {NULL}, s2 = {NULL};
 
     copy_stack(&q, &s1);
     copy_stack(&q, &s2);

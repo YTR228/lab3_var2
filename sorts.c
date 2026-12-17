@@ -7,22 +7,32 @@ void stack_insertion_sort(Stack *stack) {
     if (stack == NULL || isEmpty(stack)) {
         return;
     }
-    Stack temp;
-    init_stack(&temp);
+
+    Stack temp = {NULL};
 
     while (!isEmpty(stack)) {
         int value = pop(stack);
-        while (!isEmpty(&temp) && top(&temp) > value) {
-            push(stack, pop(&temp));
+
+        while (!isEmpty(&temp)) {
+            int current = pop(&temp);
+
+            if (current > value) {
+                push(stack, current);
+            } else {
+                push(&temp, current);
+                break;
+            }
         }
+
         push(&temp, value);
     }
+
     while (!isEmpty(&temp)) {
         push(stack, pop(&temp));
     }
+
     free_stack(&temp);
 }
-
 
 
 
@@ -31,10 +41,7 @@ void stack_merge_sort(Stack *stack) {
         return;
     }
 
-    Stack left, right, merged;
-    init_stack(&left);
-    init_stack(&right);
-    init_stack(&merged);
+    Stack left = {NULL}, right = {NULL}, merged = {NULL};
 
     int turn = 0;
     while (!isEmpty(stack)) {
@@ -50,10 +57,15 @@ void stack_merge_sort(Stack *stack) {
     stack_merge_sort(&right);
 
     while (!isEmpty(&left) && !isEmpty(&right)) {
-        if (top(&left) < top(&right)) {
-            push(&merged, pop(&left));
+        int a = pop(&left);
+        int b = pop(&right);
+
+        if (a < b) {
+            push(&merged, a);
+            push(&right, b);
         } else {
-            push(&merged, pop(&right));
+            push(&merged, b);
+            push(&left, a);
         }
     }
     while (!isEmpty(&left)) {

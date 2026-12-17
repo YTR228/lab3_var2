@@ -34,8 +34,7 @@ int main(int argc, char *argv[]) {
             break;
         }
 
-        Stack stack;
-        init_stack(&stack);
+        Stack stack= {NULL};
         int n = parse_line(input, &stack);
 
         if (n == -1) {
@@ -49,10 +48,8 @@ int main(int argc, char *argv[]) {
             print_stack(&stack);
 
             file_appending("output.txt", &stack, "Исходный ряд: ");
-            Stack insertion_stack;
-            Stack merge_stack;
-            init_stack(&insertion_stack);
-            init_stack(&merge_stack);
+            Stack insertion_stack = {NULL}; 
+            Stack merge_stack = {NULL};
             copy_stack(&stack, &insertion_stack);
             copy_stack(&stack, &merge_stack);
             double insertion_time = time_spent(stack_insertion_sort, &insertion_stack); 

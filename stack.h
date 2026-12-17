@@ -15,7 +15,7 @@ typedef struct Stack {
 ListItem* init_item(ListItem* next, int data);
 int top(Stack *item);
 int stack_size(Stack *item);
-void init_stack(Stack *item);
+// void init_stack(Stack *item);
 int isEmpty(Stack *item);
 void push(Stack *item, int num);
 int pop(Stack *item);

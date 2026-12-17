@@ -18,9 +18,9 @@ ListItem* init_item(ListItem* next, int data){
 
 
 /*инициалиазция стека*/
-void init_stack(Stack *item){
-    item->top = NULL;
-}
+// void init_stack(Stack *item){
+//     item->top = NULL;
+// }
 
 
 
@@ -57,13 +57,13 @@ int pop(Stack *item) {
 
 
 /*возвращаем последний элемент без удаления*/
-int top(Stack *item) {
-    if (isEmpty(item)) {
-        printf("Ошибка: попытка получить элемент из пустого стека\n");
-        return -1;
-    }
-    return item->top->data;
-}
+// int top(Stack *item) {
+//     if (isEmpty(item)) {
+//         printf("Ошибка: попытка получить элемент из пустого стека\n");
+//         return -1;
+//     }
+//     return item->top->data;
+// }
 
 
 
@@ -98,8 +98,7 @@ int print_stack(Stack *item) {
         return -1;
     }
 
-    Stack temp;
-    init_stack(&temp);
+    Stack temp= {NULL};
 
     while (!isEmpty(item)) {
         int value = pop(item);
@@ -129,8 +128,7 @@ int copy_stack(Stack *source, Stack *destination) {
     }
 
     ListItem* current = source->top;
-    Stack temp_stack;
-    init_stack(&temp_stack);
+    Stack temp_stack = {NULL};
 
     while (current != NULL) {
         push(&temp_stack, current->data);
@@ -146,58 +144,57 @@ int copy_stack(Stack *source, Stack *destination) {
 
 
 
-/*возвращаем элемент по номеру*/
-int get_stack_item_by_index(Stack *s, int index) {
-    Stack tmp;
-    init_stack(&tmp);
-    int size = stack_size(s);
-    int result = -1;
+// /*возвращаем элемент по номеру*/
+// int get_stack_item_by_index(Stack *s, int index) {
+//     Stack tmp;
+//     init_stack(&tmp);
+//     int size = stack_size(s);
+//     int result = -1;
 
-    if (index < 0 || index >= size)
-        return -1;
+//     if (index < 0 || index >= size)
+//         return -1;
 
-    for (int i = 0; i < size; i++) {
-        push(&tmp, pop(s));
-    }
+//     for (int i = 0; i < size; i++) {
+//         push(&tmp, pop(s));
+//     }
 
-    for (int i = 0; i < size; i++) {
-        int num = pop(&tmp);
+//     for (int i = 0; i < size; i++) {
+//         int num = pop(&tmp);
 
-        if (i == index) {
-            result = num;
-        }
+//         if (i == index) {
+//             result = num;
+//         }
 
-        push(s, num);
-    }
-    free_stack(&tmp);
+//         push(s, num);
+//     }
+//     free_stack(&tmp);
 
-    return result;
-}
+//     return result;
+// }
 
-int del_stack_item_by_index(Stack *s, int index) {
-    Stack tmp;
-    int size = stack_size(s);
-    int result = -1;
-    init_stack(&tmp);
+// int del_stack_item_by_index(Stack *s, int index) {
+//     Stack tmp;
+//     int size = stack_size(s);
+//     int result = -1;
+//     init_stack(&tmp);
 
-    if (index < 0 || index >= size)
-        return -1;
+//     if (index < 0 || index >= size)
+//         return -1;
 
-    for (int i = 0; i < size; i++) {
-        push(&tmp, pop(s));
-    }
+//     for (int i = 0; i < size; i++) {
+//         push(&tmp, pop(s));
+//     }
 
-    for (int i = 0; i < size; i++) {
-        int num = pop(&tmp);
+//     for (int i = 0; i < size; i++) {
+//         int num = pop(&tmp);
 
-        if (i == index) {
-            result = num;
-        } else {
-            push(s, num);
-        }
-    }
-    free_stack(&tmp);
+//         if (i == index) {
+//             result = num;
+//         } else {
+//             push(s, num);
+//         }
+//     }
+//     free_stack(&tmp);
 
-    return result;
-}
-
+//     return result;
+// }

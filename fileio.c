@@ -11,7 +11,7 @@
 int file_reading(char *filename) {
     FILE *file = fopen(filename, "r");
     if (file == NULL) {
-        perror("Ошибка открытия файла");
+        printf("Ошибка открытия файла");
         return 1;
     }
 
@@ -50,9 +50,8 @@ int file_appending(char *filename, Stack *stack, char *message){
     if (message != NULL && fprintf(file, "%s", message)<0){
         result = 1;
     }
-    Stack temp;
+    Stack temp = {NULL};
     int size = stack_size(stack);
-    init_stack(&temp);
 
     for (int i = 0; i <size; i++){
         int value = pop(stack);
@@ -77,8 +76,7 @@ int file_appending(char *filename, Stack *stack, char *message){
 }
 
 int parse_line(char *line, Stack *s) {
-    Stack temp;
-    init_stack(&temp);
+    Stack temp = {NULL};
 
     int count = 0;
     char *word = strtok(line, " \t\r\n");
@@ -88,8 +86,7 @@ int parse_line(char *line, Stack *s) {
         errno = 0;
         long value = strtol(word, &end, 10);
 
-        if (*end != '\0' || errno == ERANGE ||
-            value < INT_MIN || value > INT_MAX) {
+        if (*end != '\0' || errno == ERANGE || value < INT_MIN || value > INT_MAX) {
             free_stack(&temp);
             return -1;
         }
@@ -113,7 +110,7 @@ char *read_line(FILE *f) {
     if (buf == NULL) return NULL;
 
     int c;
-    while ((c = fgetc(f)) != EOF && c != '\n') {
+    while ((c = fgetc(f)) != '\n') {
         if (len + 1 >= cap) {                 
             char *tmp = realloc(buf, cap * 2);
             if (tmp == NULL) { free(buf); return NULL; }
@@ -122,7 +119,7 @@ char *read_line(FILE *f) {
         }
         buf[len++] = (char)c;
     }
-    if (c == EOF && len == 0) {               
+    if (len == 0) {               
         free(buf);
         return NULL;
     }
