@@ -12,11 +12,37 @@ int main(int argc, char *argv[]) {
     /* Режим файла: ./lab3 --file имя */
     for (int i = 1; i < argc - 1; i++) {
         if (strcmp(argv[i], "--file") == 0) {
-            return file_reading(argv[i + 1]);
+            char *first = NULL;
+            char *second = NULL;
+
+            if (file_reading(argv[i + 1], &first, &second) != 0) {
+                printf("Ошибка чтения файла\n");
+                return 1;
+            }
+            if (first != NULL) {
+                printf("%s\n", first);
+            }
+            if (second != NULL) {
+                printf("%s\n", second);
+            }
+            free(first);
+            free(second);
+            return 0;
         }
     }
     if (argc == 3 && strcmp(argv[1], "--benchmark") == 0) {
-        return run_benchmark(argv[2]);
+        int n;
+        double ts, tq;
+        if (run_benchmark(argv[2], &n, &ts, &tq) != 0) {
+            printf("Ошибка выполнения бенчмарка\n");
+            return 1;
+        }
+
+        printf("Количество чисел: %d\n", n);
+        printf("Сортировка вставками: %f секунд\n", ts);
+        printf("Сортировка слиянием: %f секунд\n", tq);
+
+        return 0;
     }
 
     /* Любые другие аргументы — ошибка */
@@ -34,7 +60,8 @@ int main(int argc, char *argv[]) {
             break;
         }
 
-        Stack stack= {NULL};
+        Stack stack;
+init_stack(&stack);
         int n = parse_line(input, &stack);
 
         if (n == -1) {
@@ -45,20 +72,50 @@ int main(int argc, char *argv[]) {
             
 
             printf("Исходный ряд: ");
-            print_stack(&stack);
+            
+            Stack temp_stack;
+init_stack(&temp_stack);
+            while (!isEmpty(&stack)) {
+                int value = pop(&stack);
+                printf("%d ", value);
+                push(&temp_stack, value);
+            }
+            while (!isEmpty(&temp_stack)) {
+                push(&stack, pop(&temp_stack));
+            }
+            printf("\n");
 
             file_appending("output.txt", &stack, "Исходный ряд: ");
-            Stack insertion_stack = {NULL}; 
-            Stack merge_stack = {NULL};
+
+            Stack insertion_stack;
+init_stack(&insertion_stack); 
+            Stack merge_stack;
+init_stack(&merge_stack);
+            
             copy_stack(&stack, &insertion_stack);
             copy_stack(&stack, &merge_stack);
+            
             double insertion_time = time_spent(stack_insertion_sort, &insertion_stack); 
             printf("Время сортировки вставками: %f секунд\n", insertion_time);
             double merge_time = time_spent(stack_merge_sort, &merge_stack); 
             printf("Время сортировки слиянием: %f секунд\n", merge_time);
+            
             printf("\n");
+            
             printf("Отсортированный ряд: ");
-            print_stack(&insertion_stack);
+            Stack temp_stack2;
+init_stack(&temp_stack2);
+            while (!isEmpty(&insertion_stack)) {
+                int value = pop(&insertion_stack);
+                printf("%d ", value);
+                push(&temp_stack2, value);
+            }
+            while (!isEmpty(&temp_stack2)) {
+                push(&insertion_stack, pop(&temp_stack2));
+            }
+            
+            printf("\n");
+            
             file_appending("output.txt", &insertion_stack, "Отсортированный ряд: ");
             
             
@@ -68,8 +125,24 @@ int main(int argc, char *argv[]) {
         }
         free_stack(&stack);
         printf("\n");
-        printf("Повторить? (y/n): ");
-        if (fgets(input, sizeof(input), stdin) == NULL || input[0] != 'y') {
+        int repeat = 0;
+        while (1) {
+            printf("Хотите продолжить y/n: ");
+            if (fgets(input, sizeof(input), stdin) == NULL) {
+                break;
+            }
+            if (strcmp(input, "y\n") == 0) {
+                repeat = 1;
+                break;
+            } else if (strcmp(input, "n\n") == 0) {
+                repeat = 0;
+                break;
+            } else {
+                printf("Ошибка: введите 'y' или 'n'.\n");
+            }
+
+        }
+        if (!repeat) {
             break;
         }
     }

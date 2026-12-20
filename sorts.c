@@ -4,11 +4,12 @@
 #include "sorts.h"
 
 void stack_insertion_sort(Stack *stack) {
-    if (stack == NULL || isEmpty(stack)) {
+    if (stack == NULL || (isEmpty(stack))) {
         return;
     }
 
-    Stack temp = {NULL};
+    Stack temp;
+init_stack(&temp);
 
     while (!isEmpty(stack)) {
         int value = pop(stack);
@@ -37,11 +38,14 @@ void stack_insertion_sort(Stack *stack) {
 
 
 void stack_merge_sort(Stack *stack) {
-    if (isEmpty(stack) || stack_size(stack) == 1) {
+    if ((isEmpty(stack)) || stack_size(stack) == 1) {
         return;
     }
 
-    Stack left = {NULL}, right = {NULL}, merged = {NULL};
+    Stack left , right, merged;
+    init_stack(&left);
+    init_stack(&right); 
+    init_stack(&merged);
 
     int turn = 0;
     while (!isEmpty(stack)) {

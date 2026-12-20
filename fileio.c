@@ -4,36 +4,62 @@
 #include <errno.h>
 #include <limits.h>
 #include "stack.h"
-#define N 2         
-#define MAX_LEN 2048 
 
+char *read_line(FILE *f) {
+    size_t cap = 256, len = 0;
+    char *buf = malloc(cap);
+    if (buf == NULL) return NULL;
 
-int file_reading(char *filename) {
+    int c;
+    while ((c = fgetc(f)) != EOF && c != '\n') {
+        if (len + 1 >= cap) {                 
+            char *tmp = realloc(buf, cap * 2);
+            if (tmp == NULL) { free(buf); return NULL; }
+            buf = tmp;
+            cap *= 2;
+        }
+        buf[len++] = (char)c;
+    }
+    if (c == EOF && len == 0) {               
+        free(buf);
+        return NULL;
+    }
+    buf[len] = '\0';
+    return buf;
+}
+
+int file_reading(char *filename, char **first, char **second) {
     FILE *file = fopen(filename, "r");
     if (file == NULL) {
-        printf("Ошибка открытия файла");
         return 1;
     }
+    *first = NULL;
+    *second = NULL;
+    char *line;
 
-    char lines[N][MAX_LEN];
-    int count = 0;
-
-    while (fgets(lines[count % N], MAX_LEN, file) != NULL) {
-        count++;
+    while((line = read_line(file)) != NULL) {
+        free(*first);
+        *first = *second;
+        *second = line;
     }
 
-    int total = (count < N) ? count : N;
-    int start = (count < N) ? 0 : (count % N);
+    int result = ferror(file) || !feof(file);
 
-    for (int i = 0; i < total; i++) {
-        printf("%s", lines[(start + i) % N]);
-    }
-
-    if (fclose(file) != 0) {
-        printf("Ошибка закрытия файла");
+    if (fclose(file) != 0){
+        free(*first);
+        free(*second);
+        *first = NULL;
+        *second = NULL;
         return 1;
     }
-    return 0;
+    if (result != 0) {
+        free(*first);
+        free(*second);
+        *first = NULL;
+        *second = NULL;
+    }
+    return result;
+    
 }
 
 int file_appending(char *filename, Stack *stack, char *message){
@@ -42,7 +68,6 @@ int file_appending(char *filename, Stack *stack, char *message){
     }
     FILE *file = fopen(filename, "a");
     if (file == NULL){
-        printf("Ошибка открытия файла");
         return 1;
     }
     int result = 0;
@@ -50,7 +75,8 @@ int file_appending(char *filename, Stack *stack, char *message){
     if (message != NULL && fprintf(file, "%s", message)<0){
         result = 1;
     }
-    Stack temp = {NULL};
+    Stack temp;
+init_stack(&temp);
     int size = stack_size(stack);
 
     for (int i = 0; i <size; i++){
@@ -69,14 +95,14 @@ int file_appending(char *filename, Stack *stack, char *message){
     }
     free_stack(&temp);
     if (fclose(file) !=0){
-        printf("Ошибка закрытия файла");
         result = 1;
     }
     return result;
 }
 
 int parse_line(char *line, Stack *s) {
-    Stack temp = {NULL};
+    Stack temp;
+init_stack(&temp);
 
     int count = 0;
     char *word = strtok(line, " \t\r\n");
@@ -104,25 +130,9 @@ int parse_line(char *line, Stack *s) {
     return count;
 }
 
-char *read_line(FILE *f) {
-    size_t cap = 256, len = 0;
-    char *buf = malloc(cap);
-    if (buf == NULL) return NULL;
 
-    int c;
-    while ((c = fgetc(f)) != '\n') {
-        if (len + 1 >= cap) {                 
-            char *tmp = realloc(buf, cap * 2);
-            if (tmp == NULL) { free(buf); return NULL; }
-            buf = tmp;
-            cap *= 2;
-        }
-        buf[len++] = (char)c;
-    }
-    if (len == 0) {               
-        free(buf);
-        return NULL;
-    }
-    buf[len] = '\0';
-    return buf;
-}
+
+// const char *filename;
+// char *const filename = "output.txt";
+// const char *const filename = "output.txt";
+

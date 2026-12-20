@@ -7,48 +7,46 @@
 #include "timer.h"
 #include "benchmark.h"
 
-int run_benchmark(char *in_name) {
+int run_benchmark(char *in_name,int *n, double *ts, double *tq) {
     FILE *in = fopen(in_name, "r");
     if (in == NULL) {
-        printf("Ошибка открытия файла\n");
+
         return 1;
     }
 
     char *line = read_line(in);
 
     if (fclose(in) != 0) {
-        printf("Ошибка закрытия файла");
+
         free(line);
         return 1;
     }
     if (line == NULL) {
-        printf("Файл пустой.\n");
+
         return 1;
     }
 
-    Stack q = {NULL};
+    Stack q;
+    init_stack(&q);
   
-    int n = parse_line(line, &q);
+    *n = parse_line(line, &q);
     free(line);
 
-    if (n <= 0) {
-        printf("Ошибка: не удалось прочитать числа из файла.\n");
+    if (*n <= 0) {
         free_stack(&q);
         return 1;
     }
 
     /* создаем две копии стека для честного сравнения сортировок */
-    Stack s1 = {NULL}, s2 = {NULL};
+    Stack s1 , s2;
+    init_stack(&s1);
+    init_stack(&s2);
 
     copy_stack(&q, &s1);
     copy_stack(&q, &s2);
     /* замеряем время работы сортировок на стеках */
-    double ts = time_spent(stack_insertion_sort, &s1);
-    double tq = time_spent(stack_merge_sort, &s2);
-
-    printf("Количество чисел: %d\n", n);
-    printf("Сортировка вставками: %f секунд\n", ts);
-    printf("Сортировка слиянием: %f секунд\n", tq);
+    *ts = time_spent(stack_insertion_sort, &s1);
+    *tq = time_spent(stack_merge_sort, &s2);
 
     free_stack(&s1);
     free_stack(&s2);
