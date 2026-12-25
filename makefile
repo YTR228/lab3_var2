@@ -27,3 +27,7 @@ benchmark.o: benchmark.c
 
 clean:
 	rm -f *.o lab3
+
+rum:
+	gcc $(Cflags) -o lab3 main.c sorts.c stack.c fileio.c timer.c benchmark.c
+	./lab3
