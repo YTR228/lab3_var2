@@ -26,30 +26,38 @@ int run_benchmark(char *in_name,int *n, double *ts, double *tq) {
         return 1;
     }
 
-    Stack q;
-    init_stack(&q);
+    Stack *q = init_stack();
+    if (q == NULL) {
+        free(line);
+        return 1;
+    }
   
-    *n = parse_line(line, &q);
+    *n = parse_line(line, q);
     free(line);
 
     if (*n <= 0) {
-        free_stack(&q);
+        free_stack(q);
         return 1;
     }
 
     /* создаем две копии стека для честного сравнения сортировок */
-    Stack s1 , s2;
-    init_stack(&s1);
-    init_stack(&s2);
+    Stack *s1 = init_stack() , *s2 = init_stack();
 
-    copy_stack(&q, &s1);
-    copy_stack(&q, &s2);
+    if (s1 == NULL || s2 == NULL) {
+        free_stack(s1);
+        free_stack(s2);
+        free_stack(q);
+        return 1;
+    }
+
+    copy_stack(q, s1);
+    copy_stack(q, s2);
     /* замеряем время работы сортировок на стеках */
-    *ts = time_spent(stack_insertion_sort, &s1);
-    *tq = time_spent(stack_merge_sort, &s2);
+    *ts = time_spent(stack_insertion_sort, s1);
+    *tq = time_spent(stack_merge_sort, s2);
 
-    free_stack(&s1);
-    free_stack(&s2);
-    free_stack(&q);
+    free_stack(s1);
+    free_stack(s2);
+    free_stack(q);
     return 0;
 }

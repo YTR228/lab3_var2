@@ -1,19 +1,9 @@
 #ifndef STACK_H
 #define STACK_H
 
+typedef struct Stack Stack;
 
-
-typedef struct ListItem {
-    int data;               
-    struct ListItem* next;  
-} ListItem;
-
-typedef struct Stack {
-    ListItem* top;  
-} Stack;
-
-
-void init_stack(Stack *item);
+Stack *init_stack();
 int isEmpty(Stack *item);
 int stack_size(Stack *item);
 int push(Stack *item, int num);

@@ -2,8 +2,26 @@
 #include <stdlib.h>
 #include "stack.h"
 
-void init_stack(Stack *item) {
-    item->top = NULL;
+typedef struct ListItem {
+    int data;               
+    struct ListItem* next;  
+} ListItem;
+
+struct Stack {
+    ListItem *top;
+};
+
+
+Stack *init_stack() {
+    Stack *stack = malloc(sizeof(Stack));
+
+    if (stack == NULL){
+        return NULL;
+    }
+
+    stack -> top = NULL;
+
+    return stack;
 }
 
 int isEmpty(Stack *item) {
@@ -38,8 +56,6 @@ int pop(Stack *item) {
     return data;
 }
 
-
-
 /*возвращаем размер стека*/
 int stack_size(Stack *item) {
     if (item == NULL) {
@@ -55,31 +71,35 @@ int stack_size(Stack *item) {
     return size;
 }
 
-
-
 /*освобождаем стек вытаскивая все элементы*/
-void free_stack(Stack *item){
-    while(!isEmpty(item)){
-        pop(item);
+void free_stack(Stack *stack){
+    if (stack== NULL){
+        return;
     }
+    while (!isEmpty(stack)){
+        pop(stack);
+    }
+    free(stack);
 }
-
-
 
 /*копируюм стек в непустой стек*/
 int copy_stack(Stack *source, Stack *destination) {
     if (source == NULL || destination == NULL || source == destination) {
         return -1;
     }
-    Stack temp_stack;
-    init_stack(&temp_stack);
-    while (!isEmpty(source)) {
-        push(&temp_stack, pop(source));
+    Stack *temp_stack = init_stack();
+    if (temp_stack == NULL) {
+        return -1;
     }
-    while (!isEmpty(&temp_stack)) {
-        int value = pop(&temp_stack);
+
+    while (!isEmpty(source)) {
+        push(temp_stack, pop(source));
+    }
+    while (!isEmpty(temp_stack)) {
+        int value = pop(temp_stack);
         push(source, value);
         push(destination, value);
     }
+    free_stack(temp_stack);
     return 0;
 }

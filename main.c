@@ -60,9 +60,12 @@ int main(int argc, char *argv[]) {
             break;
         }
 
-        Stack stack;
-init_stack(&stack);
-        int n = parse_line(input, &stack);
+        Stack *stack = init_stack();
+        if (stack == NULL) {
+            printf("Ошибка выделения памяти\n");
+            return 1;
+        }
+        int n = parse_line(input, stack);
 
         if (n == -1) {
             printf("Ошибка: вводите только целые числа.\n");
@@ -73,57 +76,76 @@ init_stack(&stack);
 
             printf("Исходный ряд: ");
             
-            Stack temp_stack;
-init_stack(&temp_stack);
-            while (!isEmpty(&stack)) {
-                int value = pop(&stack);
+            Stack *temp_stack = init_stack();
+
+            if (temp_stack == NULL) {
+                free_stack(stack);
+                printf("Ошибка выделения памяти\n");
+                return 1;
+            }
+            while (!isEmpty(stack)) {
+                int value = pop(stack);
                 printf("%d ", value);
-                push(&temp_stack, value);
+                push(temp_stack, value);
             }
-            while (!isEmpty(&temp_stack)) {
-                push(&stack, pop(&temp_stack));
+            while (!isEmpty(temp_stack)) {
+                push(stack, pop(temp_stack));
             }
+            free_stack(temp_stack);
             printf("\n");
 
-            file_appending("output.txt", &stack, "Исходный ряд: ");
+            file_appending("output.txt", stack, "Исходный ряд: ");
 
-            Stack insertion_stack;
-init_stack(&insertion_stack); 
-            Stack merge_stack;
-init_stack(&merge_stack);
+            Stack *insertion_stack = init_stack();
+            Stack *merge_stack = init_stack();
+
+            if (insertion_stack == NULL || merge_stack == NULL) {
+                free_stack(insertion_stack);
+                free_stack(merge_stack);
+                free_stack(stack);
+                printf("Ошибка выделения памяти\n");
+                return 1;
+            }
             
-            copy_stack(&stack, &insertion_stack);
-            copy_stack(&stack, &merge_stack);
+            copy_stack(stack, insertion_stack);
+            copy_stack(stack, merge_stack);
             
-            double insertion_time = time_spent(stack_insertion_sort, &insertion_stack); 
+            double insertion_time = time_spent(stack_insertion_sort, insertion_stack); 
             printf("Время сортировки вставками: %f секунд\n", insertion_time);
-            double merge_time = time_spent(stack_merge_sort, &merge_stack); 
+            double merge_time = time_spent(stack_merge_sort, merge_stack); 
             printf("Время сортировки слиянием: %f секунд\n", merge_time);
             
             printf("\n");
             
             printf("Отсортированный ряд: ");
-            Stack temp_stack2;
-init_stack(&temp_stack2);
-            while (!isEmpty(&insertion_stack)) {
-                int value = pop(&insertion_stack);
+            Stack *temp_stack2 = init_stack();
+            if (temp_stack2 == NULL) {
+                free_stack(insertion_stack);
+                free_stack(merge_stack);
+                free_stack(stack);
+                printf("Ошибка выделения памяти\n");
+                return 1;
+            }
+            while (!isEmpty(insertion_stack)) {
+                int value = pop(insertion_stack);
                 printf("%d ", value);
-                push(&temp_stack2, value);
+                push(temp_stack2, value);
             }
-            while (!isEmpty(&temp_stack2)) {
-                push(&insertion_stack, pop(&temp_stack2));
+            while (!isEmpty(temp_stack2)) {
+                push(insertion_stack, pop(temp_stack2));
             }
+            free_stack(temp_stack2);
             
             printf("\n");
             
-            file_appending("output.txt", &insertion_stack, "Отсортированный ряд: ");
+            file_appending("output.txt", insertion_stack, "Отсортированный ряд: ");
             
             
             
-            free_stack(&insertion_stack);
-            free_stack(&merge_stack);
+            free_stack(insertion_stack);
+            free_stack(merge_stack);
         }
-        free_stack(&stack);
+        free_stack(stack);
         printf("\n");
         int repeat = 0;
         while (1) {

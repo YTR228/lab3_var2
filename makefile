@@ -3,10 +3,11 @@
 all: lab3
 
 Cflags = -O3 -Wall -Wextra
+
 lab3: main.o sorts.o stack.o fileio.o timer.o benchmark.o
 	gcc $(Cflags) -o lab3 main.o sorts.o stack.o fileio.o timer.o benchmark.o
 
-main.o: main.c sorts.h stack.h fileio.h timer.h benchmark.h
+main.o: main.c
 	gcc $(Cflags) -c -o main.o main.c
 
 sorts.o: sorts.c sorts.h stack.h
@@ -21,7 +22,7 @@ fileio.o: fileio.c fileio.h stack.h
 timer.o: timer.c timer.h stack.h
 	gcc $(Cflags) -c -o timer.o timer.c
 
-benchmark.o: benchmark.c benchmark.h sorts.h stack.h fileio.h timer.h
+benchmark.o: benchmark.c 
 	gcc $(Cflags) -c -o benchmark.o benchmark.c
 
 clean:

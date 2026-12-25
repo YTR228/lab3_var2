@@ -75,8 +75,11 @@ int file_appending(char *filename, Stack *stack, char *message){
     if (message != NULL && fprintf(file, "%s", message)<0){
         result = 1;
     }
-    Stack temp;
-init_stack(&temp);
+    Stack *temp = init_stack();
+    if (temp == NULL) {
+        fclose(file);
+        return 1;
+    }
     int size = stack_size(stack);
 
     for (int i = 0; i <size; i++){
@@ -85,15 +88,15 @@ init_stack(&temp);
         if(fprintf(file, "%d ", value)<0){
             result = 1;
         }
-        push(&temp, value);
+        push(temp, value);
     }
     for (int i = 0; i <size; i++){
-        push(stack, pop(&temp));
+        push(stack, pop(temp));
     }
     if (fprintf(file, "\n") < 0){
         result = 1;
     }
-    free_stack(&temp);
+    free_stack(temp);
     if (fclose(file) !=0){
         result = 1;
     }
@@ -101,8 +104,10 @@ init_stack(&temp);
 }
 
 int parse_line(char *line, Stack *s) {
-    Stack temp;
-init_stack(&temp);
+    Stack *temp = init_stack();
+    if (temp == NULL) {
+        return -1;
+    }
 
     int count = 0;
     char *word = strtok(line, " \t\r\n");
@@ -113,20 +118,20 @@ init_stack(&temp);
         long value = strtol(word, &end, 10);
 
         if (*end != '\0' || errno == ERANGE || value < INT_MIN || value > INT_MAX) {
-            free_stack(&temp);
+            free_stack(temp);
             return -1;
         }
 
-        push(&temp, (int)value);
+        push(temp, (int)value);
         count++;
         word = strtok(NULL, " \t\r\n");
     }
 
-    while (!isEmpty(&temp)) {
-        push(s, pop(&temp));
+    while (!isEmpty(temp)) {
+        push(s, pop(temp));
     }
 
-    free_stack(&temp);
+    free_stack(temp);
     return count;
 }
 
